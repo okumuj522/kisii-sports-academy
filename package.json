@@ -1,0 +1,30 @@
+{
+  "name": "kisii-sports-academy",
+  "version": "1.0.0",
+  "description": "Full-stack sports academy platform for Kisii University and the Kisii region, founded by Ocholla James.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "sports-academy",
+    "kisii-university",
+    "kisii",
+    "kenya",
+    "ocholla-james",
+    "express",
+    "vercel"
+  ],
+  "author": "Ocholla James",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^11.1.0"
+  }
+}

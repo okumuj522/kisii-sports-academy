@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal | Kisii University &amp; Regional Sports Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark" aria-hidden="true">KSA</div>
+        <div class="brand-text">
+          <strong>Kisii Sports Academy</strong>
+          <span>Athlete &amp; Founder Portal</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline btn-sm">&larr; Back to Public Site</a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm" style="display:none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 0 4rem;">
+    <!-- Auth Gate -->
+    <section id="authSection">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <span class="eyebrow">Academy Sign In</span>
+          <h2 style="margin:0.6rem 0 0.35rem;">Founder &amp; Athlete Login</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.1rem;">
+            Sign in as Founder/Admin (<strong>Ocholla James</strong>) to manage athlete trials, fixtures, and programs, or as a registered athlete to check your training status.
+          </p>
+          <form id="loginForm" class="form-grid">
+            <div class="form-group full">
+              <label for="loginEmail">Email Address</label>
+              <input id="loginEmail" name="email" type="email" required placeholder="ocholla@kisiisportsacademy.ke" />
+            </div>
+            <div class="form-group full">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" required placeholder="Enter your password" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Sign In to Portal</button>
+            </div>
+          </form>
+          <div id="loginFeedback"></div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">New Athlete Account</span>
+          <h2 style="margin:0.6rem 0 0.35rem;">Create Athlete Portal Account</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.1rem;">
+            Use the same email from your trial registration to link your tracking code automatically.
+          </p>
+          <form id="signupForm" class="form-grid">
+            <div class="form-group full">
+              <label for="signupName">Full Name</label>
+              <input id="signupName" name="name" required placeholder="Your full name" />
+            </div>
+            <div class="form-group full">
+              <label for="signupEmail">Email Address</label>
+              <input id="signupEmail" name="email" type="email" required placeholder="athlete@kisiiuniversity.ac.ke" />
+            </div>
+            <div class="form-group">
+              <label for="signupSport">Primary Sport</label>
+              <select id="signupSport" name="sport">
+                <option value="Football (Soccer)">Football (Soccer)</option>
+                <option value="Athletics (Track & Field)">Athletics (Track &amp; Field)</option>
+                <option value="Basketball (5x5 & 3x3)">Basketball (5x5 &amp; 3x3)</option>
+                <option value="Volleyball">Volleyball</option>
+                <option value="Rugby (7s & 15s)">Rugby (7s &amp; 15s)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password (min 6 chars)</label>
+              <input id="signupPassword" name="password" type="password" minlength="6" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold">Create Athlete Account</button>
+            </div>
+          </form>
+          <div id="signupFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <div>
+          <span class="eyebrow" id="userRoleBadge">Authenticated</span>
+          <h1 id="welcomeHeading" style="font-size:2rem; margin-top:0.45rem;">Welcome</h1>
+        </div>
+      </div>
+
+      <!-- Athlete View -->
+      <div id="athleteView" style="display:none;">
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h3>My Academy Applications</h3>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin:0.35rem 0 1rem;">
+            Applications matching your email address appear below with live review status from Founder Ocholla James &amp; coaching staff.
+          </p>
+          <div id="athleteRegistrations"></div>
+        </div>
+      </div>
+
+      <!-- Admin / Founder View -->
+      <div id="adminView" style="display:none;">
+        <div class="kpi-strip" style="margin-bottom:1.75rem;">
+          <div class="kpi-box"><strong id="admTotalRegs">0</strong><span>Total Applications</span></div>
+          <div class="kpi-box"><strong id="admPendingRegs">0</strong><span>Pending Review</span></div>
+          <div class="kpi-box"><strong id="admAcceptedRegs">0</strong><span>Accepted Athletes</span></div>
+          <div class="kpi-box"><strong id="admInquiries">0</strong><span>Inbox Inquiries</span></div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.75rem;">
+          <h3 style="margin-bottom:0.85rem;">Athlete Registrations &amp; Trial Decisions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Athlete</th>
+                  <th>Sport</th>
+                  <th>Affiliation / Sub-County</th>
+                  <th>Status</th>
+                  <th>Update Decision</th>
+                </tr>
+              </thead>
+              <tbody id="adminRegsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.75rem;">
+          <div class="card">
+            <h3 style="margin-bottom:0.85rem;">Add Fixture or Trial Event</h3>
+            <form id="addFixtureForm" class="form-grid">
+              <div class="form-group full">
+                <label>Event Title *</label>
+                <input name="title" required placeholder="e.g. Kisii Inter-Hostel 7s Cup" />
+              </div>
+              <div class="form-group">
+                <label>Sport *</label>
+                <input name="sport" required placeholder="Football (Soccer)" />
+              </div>
+              <div class="form-group">
+                <label>Opponent / Group</label>
+                <input name="opponent" placeholder="Kisii Polytechnic" />
+              </div>
+              <div class="form-group">
+                <label>Date *</label>
+                <input name="date" type="date" required />
+              </div>
+              <div class="form-group">
+                <label>Time</label>
+                <input name="time" value="15:00 EAT" />
+              </div>
+              <div class="form-group">
+                <label>Venue *</label>
+                <input name="venue" required placeholder="Kisii University Main Pitch" />
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select name="status">
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Tryouts">Tryouts</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary btn-sm">Publish Fixture</button>
+              </div>
+            </form>
+            <div id="fixtureAdminFeedback"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:0.85rem;">Publish Academy News</h3>
+            <form id="addNewsForm" class="form-grid">
+              <div class="form-group full">
+                <label>Headline *</label>
+                <input name="title" required placeholder="e.g. U-20 Squad Selected for Nyanza Finals" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <input name="category" value="Academy Announcement" />
+              </div>
+              <div class="form-group">
+                <label>Date</label>
+                <input name="date" type="date" />
+              </div>
+              <div class="form-group full">
+                <label>Summary *</label>
+                <textarea name="summary" rows="3" required placeholder="Key details for Kisii University & regional athletes..."></textarea>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-gold btn-sm">Publish News</button>
+              </div>
+            </form>
+            <div id="newsAdminFeedback"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:0.85rem;">Manage Fixtures &amp; Scores</h3>
+            <div id="adminFixturesList" style="display:grid; gap:0.75rem;"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.85rem;">Contact Inquiries Inbox</h3>
+            <div id="adminInquiriesList" style="display:grid; gap:0.75rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/portal.js"></script>
+</body>
+</html>
